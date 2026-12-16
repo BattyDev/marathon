@@ -89,22 +89,25 @@ h3 { font-size: 1.65rem; font-weight: 700; }
 .queue dt { color: var(--acid); font: 500 .77rem/1.45 var(--mono); }
 .queue dd { font-size: .81rem; }
 
-.mode-list { border-top: 1px solid var(--grid); }
-.mode { border-bottom: 1px solid var(--grid); }
-.mode summary { display: grid; grid-template-columns: 1fr 12rem 1.9rem; gap: .75rem; align-items: center; min-height: 4.55rem; padding: .6rem .9rem; list-style: none; cursor: pointer; }
+.mode-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: .85rem; }
+.mode { border: 1px solid var(--grid); background: var(--panel); }
+.mode summary { position: relative; display: grid; align-items: end; min-height: 10rem; aspect-ratio: 16 / 9; padding: 1rem 1.05rem; isolation: isolate; overflow: hidden; list-style: none; cursor: pointer; }
 .mode summary::-webkit-details-marker { display: none; }
-.mode summary:hover { background: var(--panel); }
-.mode[open] summary { background: var(--acid); color: var(--ink); }
-.mode-name { font: 700 clamp(2rem, 4.2vw, 3rem)/.95 var(--display); text-transform: uppercase; }
-.mode-kind { font: 500 .76rem/1.3 var(--mono); color: var(--violet); text-transform: uppercase; letter-spacing: .03em; }
-.mode[open] .mode-kind { color: var(--ink); }
-.toggle { width: 1.55rem; height: 1.55rem; position: relative; border: 1px solid currentColor; justify-self: end; }
+.mode-image, .mode summary::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mode-image { z-index: -2; object-fit: cover; }
+.mode summary::before { content: ""; z-index: -1; background: linear-gradient(0deg, #101510 0%, #101510eb 17%, #10151070 44%, #10151009 76%); }
+.mode summary:hover .mode-name, .mode[open] .mode-name { color: var(--acid); }
+.mode[open] { border-color: var(--acid); }
+.mode-label { display: grid; justify-items: start; gap: .48rem; min-width: 0; }
+.mode-name { font: 700 clamp(2rem, 3.7vw, 3rem)/.95 var(--display); text-transform: uppercase; }
+.mode-kind { color: var(--acid); background: #101510; border: 1px solid #ddfb4160; padding: .2rem .38rem; font: 600 .7rem/1.1 var(--mono); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.toggle { width: 1.65rem; height: 1.65rem; position: absolute; top: .7rem; right: .7rem; border: 1px solid currentColor; background: #101510dd; }
+.mode[open] .toggle, .mode summary:hover .toggle { color: var(--ink); background: var(--acid); border-color: var(--acid); }
 .toggle::before, .toggle::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: .62rem; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
 .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
 .mode[open] .toggle::after { display: none; }
-.mode-body { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .95rem .9rem 1.1rem; }
-.mode-body p { max-width: 42rem; }
-.mode-body a { flex-shrink: 0; font-size: .83rem; }
+.mode-body { border-top: 1px solid var(--grid); padding: .8rem 1.05rem 1rem; }
+.mode-body a { display: inline-block; margin-top: .55rem; font-size: .83rem; }
 
 .shell-list { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--grid); border-top: 1px solid var(--grid); }
 .shell-list > div { padding: .95rem 1.25rem 1.15rem; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
@@ -142,6 +145,7 @@ h3 { font-size: 1.65rem; font-weight: 700; }
   .hero h1 { font-size: clamp(3.4rem, 10vw, 6.4rem); }
   .intro-grid { gap: 1.5rem; }
   .queue dl > div { grid-template-columns: 1fr; gap: .17rem; }
+  .mode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .menu-list > div { grid-template-columns: 1fr; gap: .22rem; }
 }
 
@@ -159,10 +163,7 @@ h3 { font-size: 1.65rem; font-weight: 700; }
   .section-note { margin-top: .35rem; }
   .intro-grid, .detail-body, .menu-list { grid-template-columns: 1fr; }
   .queue dl > div { grid-template-columns: minmax(5.4rem, .65fr) 1.4fr; gap: .42rem; }
-  .mode summary { grid-template-columns: minmax(0, 1fr) 5.7rem 1.4rem; gap: .4rem; padding-inline: .45rem; }
-  .mode-kind { font-size: .62rem; }
-  .mode-body { display: block; padding-inline: .45rem; }
-  .mode-body a { display: inline-block; margin-top: .45rem; }
+  .mode-list { grid-template-columns: minmax(0, 1fr); }
   .shell-list { grid-template-columns: repeat(2, 1fr); }
   .shell-list > div { padding: .75rem .65rem; }
   .shell-list dd { font-size: .82rem; }
